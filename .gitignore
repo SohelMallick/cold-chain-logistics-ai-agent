@@ -1,7 +1,16 @@
-.venv/
+# secrets
 .env
+.streamlit/secrets.toml
+
+# python
+.venv/
+venv/
 __pycache__/
-*.py[cod]
-db/
+*.pyc
+
+# generated at runtime (rebuilt automatically)
+data/audit.db
+data/chroma_db/
 data/cache/
-data/raw/*.csv
+data/eval_results.csv
+
