@@ -1,0 +1,11 @@
+pandas
+streamlit
+SQLAlchemy
+python-dotenv
+requests
+pytest
+chromadb
+openpyxl
+langchain-chroma
+sentence-transformers
+langchain-google-genai
