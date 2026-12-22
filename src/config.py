@@ -31,15 +31,15 @@ def project_path(relative: str) -> Path:
     return p if p.is_absolute() else PROJECT_ROOT / p
 
 
-# --- Legacy database (replaces MSSQL 2022 in Docker on EC2) ---
+# --- Telemetry database ---
 LEGACY_DB_PATH = project_path(get_setting("SQLITE_DB_PATH", "data/legacy.db"))
 RAW_TABLE = "TBL_SC_FLEET_HIST_RAW"     
 AGENT_VIEW = "VW_ACTIVE_FLEET"          
 
-# --- Immutable audit log (replaces fde_views.agent_audit_log) ---
+# --- Immutable audit database ---
 AUDIT_DB_PATH = project_path(get_setting("AUDIT_DB_PATH", "data/audit.db"))
 
-# --- SOP vector store (replaces Pinecone) ---
+# --- SOP vector store ---
 CHROMA_DIR = project_path(get_setting("CHROMA_DIR", "data/chroma_db"))
 POLICY_DIR = project_path(get_setting("POLICY_DIR", "data/policy"))
 SOP_COLLECTION = get_setting("SOP_COLLECTION", "fde_sop_index_local")
