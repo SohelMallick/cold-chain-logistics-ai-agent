@@ -1,5 +1,5 @@
 """
-Central settings. Replaces the SQL_SERVER_* / PINECONE_* / DEEPSEEK_* settings.
+Central settings.
 Reads from .env locally, and from Streamlit "Secrets" when deployed on Streamlit Community Cloud.
 """
 import os
@@ -33,8 +33,8 @@ def project_path(relative: str) -> Path:
 
 # --- Legacy database (replaces MSSQL 2022 in Docker on EC2) ---
 LEGACY_DB_PATH = project_path(get_setting("SQLITE_DB_PATH", "data/legacy.db"))
-RAW_TABLE = "TBL_SC_FLEET_HIST_RAW"     # the client's raw legacy table (same name as the video's dbo.TBL_SC_FLEET_HIST_RAW)
-AGENT_VIEW = "VW_ACTIVE_FLEET"          # the ONLY object the AI agent may read (like the video's FDE_VIEWS.VW_ACTIVE_FLEET)
+RAW_TABLE = "TBL_SC_FLEET_HIST_RAW"     
+AGENT_VIEW = "VW_ACTIVE_FLEET"          
 
 # --- Immutable audit log (replaces fde_views.agent_audit_log) ---
 AUDIT_DB_PATH = project_path(get_setting("AUDIT_DB_PATH", "data/audit.db"))
