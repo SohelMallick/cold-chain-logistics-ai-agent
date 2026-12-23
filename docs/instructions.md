@@ -47,11 +47,11 @@ New-Item -ItemType Directory -Force data\raw, data\source, data\policy, scripts,
 
 ## 4. Configure environment variables
 
-Create `.env.example` with the following keys:
+The repository includes `.env.example` with the following keys:
 
 ```text
 GOOGLE_API_KEY=
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 SQLITE_DB_PATH=data/legacy.db
 AUDIT_DB_PATH=data/audit.db
 CHROMA_DIR=data/chroma_db
@@ -273,7 +273,7 @@ Review failed cases, update the prompt or tool descriptions as appropriate, and 
 
    ```toml
    GOOGLE_API_KEY = "your-gemini-api-key"
-   GEMINI_MODEL = "gemini-2.5-flash"
+   GEMINI_MODEL = "gemini-3.5-flash-lite"
    ADMIN_USER = "admin"
    ADMIN_PASSWORD = "use-a-strong-password"
    ```
